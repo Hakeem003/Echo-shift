@@ -138,3 +138,41 @@ input[type=range]{padding:0}
 #results-stats td:last-child{text-align:right;font-weight:800;color:var(--cyan)}
 #results-unlocks{color:var(--amber);text-align:center;font-weight:700;margin:10px 0}
 #briefing-crew{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+
+/* ---- Mobile / portrait HUD fixes (v1.1) ---- */
+#ability-bar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto;z-index:5}
+@media (max-width:760px){
+  #hud-top{padding:8px 62px 0 8px;align-items:stretch}
+  #objective{font-size:12.5px;padding:7px 10px;line-height:1.35}
+  #timers{justify-content:center;gap:6px;margin-top:6px}
+  #timers span{padding:4px 9px;font-size:13px;white-space:nowrap}
+  #pause-btn{top:8px;right:8px;width:42px;height:42px}
+  #crew-list{top:122px;left:8px;gap:4px}
+  .crew-card{min-width:104px;font-size:11px;padding:4px 8px}
+  #minimap{top:122px;right:8px;width:112px;height:75px}
+  #toasts{bottom:auto;top:232px;width:94vw}
+  .toast{font-size:13px;padding:7px 12px}
+  #chat-log{display:none}
+  #interact-prompt{bottom:40%;font-size:13px;padding:8px 14px;max-width:92vw;text-align:center}
+  #joystick{left:14px;bottom:calc(64px + env(safe-area-inset-bottom));width:112px;height:112px}
+  #touch-buttons{right:12px;bottom:calc(56px + env(safe-area-inset-bottom));grid-template-columns:64px 64px;gap:10px}
+  .touch-btn{width:64px;height:64px;font-size:12px}
+  #btn-ability{display:none} /* per-role ability icons replace it */
+  #btn-interact{width:72px;height:72px}
+  #ability-bar{bottom:calc(10px + env(safe-area-inset-bottom));gap:6px}
+  #ability-bar button{width:50px !important;height:50px !important;font-size:19px !important;border-radius:12px !important}
+  .panel{padding:20px 18px}
+  .logo{font-size:42px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #crew-list{top:76px}
+  .crew-card{min-width:104px;font-size:11px;padding:4px 8px}
+  #minimap{top:76px;width:118px;height:79px}
+  #toasts{bottom:96px}
+  #joystick{width:104px;height:104px;bottom:44px}
+  .touch-btn{width:60px;height:60px}
+  #touch-buttons{grid-template-columns:60px 60px;bottom:36px}
+  #btn-ability{display:none}
+  #ability-bar{bottom:8px}
+  #ability-bar button{width:46px !important;height:46px !important;font-size:17px !important}
+}

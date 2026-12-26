@@ -121,6 +121,10 @@ const renderPos = new Map(); // id -> smoothed {x,y}
 let particles = [], pings = [], shake = 0, briefingShownFor = null;
 
 function wsUrl() {
+  // When the client is hosted separately from the game server (e.g. the
+  // itch.io embed), config.js sets ECHO_SHIFT_SERVER to the server's URL.
+  const ext = window.ECHO_SHIFT_SERVER;
+  if (ext) return ext.replace(/^http/, 'ws').replace(/\/$/, '') + '/ws';
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   return proto + '//' + location.host + '/ws';
 }
@@ -503,7 +507,7 @@ let abilityBar = null;
 function renderAbilityBar(s, me) {
   if (!abilityBar) {
     abilityBar = document.createElement('div');
-    abilityBar.style.cssText = 'position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto';
+    abilityBar.id = 'ability-bar';
     $('hud').appendChild(abilityBar);
   }
   if (!me || s.phase !== 'playing') { abilityBar.innerHTML = ''; return; }
@@ -529,7 +533,9 @@ function resize() {
   canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   view.w = innerWidth; view.h = innerHeight;
-  view.tile = Math.max(30, Math.min(64, Math.max(view.w / 17, view.h / 11.5)));
+  view.tile = view.h > view.w
+    ? Math.max(30, Math.min(56, view.w / 10.5))   // portrait: show ~10.5 tiles across
+    : Math.max(30, Math.min(64, Math.max(view.w / 17, view.h / 11.5)));
 }
 window.addEventListener('resize', resize); resize();
 
@@ -940,7 +946,8 @@ function init() {
   };
   $('join-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-join').click(); });
   $('btn-copy-link').onclick = async () => {
-    const link = location.origin + location.pathname + '?room=' + roomCode;
+    const base = window.ECHO_SHIFT_SERVER ? window.ECHO_SHIFT_SERVER.replace(/\/$/, '') + '/' : location.origin + location.pathname;
+    const link = base + '?room=' + roomCode;
     try { await navigator.clipboard.writeText(link); toast('Invite link copied: ' + link); }
     catch (e) { toast('Invite link: ' + link); }
   };
