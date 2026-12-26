@@ -1,0 +1,12 @@
+{
+  "name": "echo-shift",
+  "version": "1.0.0",
+  "description": "ECHO SHIFT — 2-4 player cooperative multiplayer survival puzzle. Zero dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/bot-test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
